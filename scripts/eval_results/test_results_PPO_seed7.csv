@@ -1,0 +1,21 @@
+test,seed,raw_reward,gas_found,steps,outcome,termination_cause,time_s,explanation
+1,42,59.59,3,1500,timeout,timeout,51.5,All gas found (timed out before home)
+2,137,65.21,3,1500,timeout,timeout,85.1,All gas found (timed out before home)
+3,256,79.88,3,408,terminated,inverted,15.4,All gas found (timed out before home)
+4,391,53.92,2,383,terminated,stuck,13.1,Stuck at wall
+5,512,46.43,2,1500,timeout,timeout,54.5,"2/3 gas found, timed out"
+6,643,77.52,2,1500,timeout,timeout,56.4,"2/3 gas found, timed out"
+7,754,131.34,3,415,success,success,12.1,Mission complete (all gas + home)
+8,891,-2.32,0,46,terminated,inverted,1.5,Robot inverted
+9,923,71.63,3,1500,timeout,timeout,65.2,All gas found (timed out before home)
+10,1047,135.31,3,423,success,success,16.8,Mission complete (all gas + home)
+11,1156,-12.09,0,1500,timeout,timeout,44.9,"No gas found, timed out"
+12,1289,141.04,3,496,success,success,14.1,Mission complete (all gas + home)
+13,1334,163.75,3,638,success,success,18.9,Mission complete (all gas + home)
+14,1467,-10.18,0,1500,timeout,timeout,44.6,"No gas found, timed out"
+15,1598,121.13,3,364,success,success,11.7,Mission complete (all gas + home)
+16,1623,126.99,3,392,success,success,11.7,Mission complete (all gas + home)
+17,1754,125.05,3,1173,success,success,42.5,Mission complete (all gas + home)
+18,1891,-15.49,0,1500,timeout,timeout,47.1,"No gas found, timed out"
+19,1923,-25.88,0,1494,terminated,stuck,42.9,Stuck at wall
+20,2048,43.97,1,421,terminated,stuck,13.3,Stuck at wall

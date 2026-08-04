@@ -1,0 +1,4 @@
+<launch>
+    <node pkg="onpolicy_offpolicy_nav_comparison" type="generate_world.py" name="generate_world"
+          output="screen" required="true"/>
+</launch>

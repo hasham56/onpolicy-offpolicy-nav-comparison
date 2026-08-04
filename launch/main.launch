@@ -1,0 +1,37 @@
+<launch>
+    <env name="GAZEBO_RESOURCE_PATH"
+         value="$(find onpolicy_offpolicy_nav_comparison)/media/materials/scripts:$(find onpolicy_offpolicy_nav_comparison)/media/materials/textures:$(optenv GAZEBO_RESOURCE_PATH)"/>
+
+    <arg name="bot0_x"   default="$(env BOT0_X)"/>
+    <arg name="bot0_y"   default="$(env BOT0_Y)"/>
+    <arg name="bot0_z"   default="$(env BOT0_Z)"/>
+    <arg name="bot0_yaw" default="$(env BOT0_YAW)"/>
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find onpolicy_offpolicy_nav_comparison)/worlds/environment_foot.world"/>
+        <arg name="paused"     value="false"/>
+        <arg name="use_sim_time" value="true"/>
+        <arg name="gui"        value="true"/>
+    </include>
+
+    <!-- Bot 0 -->
+    <param name="nav_bot_0/robot_description"
+           command="$(find xacro)/xacro '$(find onpolicy_offpolicy_nav_comparison)/urdf/nav_bot_0.urdf.xacro'" />
+
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_urdf_0"
+          args="-urdf -model nav_bot_0
+                -x $(arg bot0_x) -y $(arg bot0_y) -z $(arg bot0_z) -Y $(arg bot0_yaw)
+                -param nav_bot_0/robot_description" />
+
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="rsp_0">
+        <remap from="robot_description" to="nav_bot_0/robot_description" />
+        <remap from="joint_states"      to="nav_bot_0/joint_states" />
+    </node>
+    <node pkg="joint_state_publisher" type="joint_state_publisher" name="jsp_0">
+        <remap from="robot_description" to="nav_bot_0/robot_description"/>
+        <remap from="joint_states"      to="nav_bot_0/joint_states"/>
+    </node>
+
+
+
+</launch>

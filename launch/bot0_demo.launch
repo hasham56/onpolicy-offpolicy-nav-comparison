@@ -1,0 +1,3 @@
+<launch>
+    <node pkg="onpolicy_offpolicy_nav_comparison" type="demo.py" name="demo" args="--ppo" output="screen" required="true"/>
+</launch>
